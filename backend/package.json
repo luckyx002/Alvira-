@@ -1,7 +1,7 @@
 {
-  "name": "ai-agent-chat-backend",
+  "name": "alvira-backend",
   "version": "1.0.0",
-  "description": "Backend server for AI Agent Chat Application by Lucky Verma",
+  "description": "Backend server for Alvira AI Agent Chat Application by Lucky Verma",
   "main": "server.js",
   "author": "Lucky Verma",
   "license": "MIT",

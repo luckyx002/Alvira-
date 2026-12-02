@@ -35,7 +35,7 @@ app.use("/api", apiLimiter);
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     status: "ok",
-    app: "AI Agent Chat Application",
+    app: "Alvira",
     author: "Lucky Verma",
   });
 });

@@ -348,11 +348,15 @@ export default function Project() {
             Project: {project?.name || "..."}
           </span>
           <button
-            onClick={() => setMessageInput((prev) => (prev.startsWith("@ai") ? prev : `@ai ${prev}`))}
+            onClick={() =>
+              setMessageInput((prev) =>
+                /@(alvira|ai)\b/i.test(prev) ? prev : `@alvira ${prev}`
+              )
+            }
             className="inline-flex items-center gap-1 bg-slate-900 text-white px-2 py-0.5 rounded text-[10px] hover:bg-black"
           >
             <Sparkles className="w-3 h-3 text-emerald-400" />
-            @ai
+            @alvira
           </button>
         </div>
 
@@ -360,7 +364,7 @@ export default function Project() {
         <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
           {messages.length === 0 && (
             <div className="text-center text-xs text-slate-600 mt-8 px-4">
-              Start chatting with collaborators or type <code>@ai</code> to generate &amp; debug code!
+              Start chatting with collaborators or type <code>@alvira</code> to generate &amp; debug code!
             </div>
           )}
 
@@ -374,7 +378,7 @@ export default function Project() {
                 <div key={msg._id || idx} className="flex flex-col items-start">
                   <div className="max-w-[92%] rounded-lg bg-[#0d1117] text-slate-100 px-3.5 py-2.5 shadow-sm">
                     <span className="block text-[10px] font-semibold text-emerald-400 mb-1">
-                      AI
+                      Alvira
                     </span>
                     <div className="text-xs leading-relaxed whitespace-pre-wrap break-words">
                       {msg.message}
@@ -415,7 +419,7 @@ export default function Project() {
             type="text"
             value={messageInput}
             onChange={(e) => setMessageInput(e.target.value)}
-            placeholder="Enter message (use @ai for AI Agent)"
+            placeholder="Enter message (use @alvira or @ai)"
             className="flex-1 bg-transparent px-4 py-3 text-sm text-slate-900 placeholder-slate-500 focus:outline-none"
           />
           <button
@@ -538,13 +542,13 @@ export default function Project() {
               <button
                 onClick={() => {
                   const target = currentFile || resolveRunnableEntry();
-                  sendMessage(`@ai review and optimize ${target}`);
+                  sendMessage(`@alvira review and optimize ${target}`);
                 }}
-                title="Ask AI to review or optimize current file"
+                title="Ask Alvira to review or optimize current file"
                 className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-white hover:bg-black transition"
               >
                 <Sparkles className="w-3 h-3 text-emerald-400" />
-                AI Assist
+                Ask Alvira
               </button>
 
               {execResult && (
@@ -711,13 +715,13 @@ export default function Project() {
                       <button
                         onClick={() =>
                           sendMessage(
-                            `@ai debug this error in ${currentFile}:\n${execResult.output}`
+                            `@alvira debug this error in ${currentFile}:\n${execResult.output}`
                           )
                         }
                         className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-emerald-600 text-white text-xs font-sans font-semibold hover:bg-emerald-700"
                       >
                         <Sparkles className="w-3.5 h-3.5" />
-                        Ask @ai to Fix Error
+                        Ask Alvira to Fix Error
                       </button>
                     </div>
                   ) : (

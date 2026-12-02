@@ -15,7 +15,7 @@ async function startServer() {
   initSocket(server);
 
   server.listen(PORT, () => {
-    console.log(`[Server] AI Agent Chat Application (by Lucky Verma) running on http://localhost:${PORT}`);
+    console.log(`[Server] Alvira AI Agent (by Lucky Verma) running on http://localhost:${PORT}`);
   });
 }
 

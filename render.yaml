@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: ai-agent-chat-backend
+    name: alvira-backend
     runtime: node
     rootDir: backend
     buildCommand: npm install

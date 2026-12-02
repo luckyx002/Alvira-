@@ -84,15 +84,15 @@ async function seedInitialData() {
       senderId: lucky._id,
       senderEmail: lucky.email,
       isAI: false,
-      message: "@ai create an express server in app.js and package.json file",
+      message: "@alvira create an express server in app.js and package.json file",
     },
     {
       projectId: project._id,
       senderId: null,
-      senderEmail: "AI",
+      senderEmail: "Alvira",
       isAI: true,
       message:
-        "Here is your basic Express server setup with `app.js` and `package.json`. This setup includes basic error handling and middleware for parsing JSON request bodies. Click **Run** in the editor toolbar to start the server and test `/` or `/api/data`.",
+        "Hi, I'm Alvira! Here is your basic Express server setup with `app.js` and `package.json`. This setup includes basic error handling and middleware for parsing JSON request bodies. Click **Run** in the editor toolbar to start the server and test `/` or `/api/data`.",
       fileTree: project.fileTree,
     },
   ]);

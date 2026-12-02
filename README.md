@@ -1,12 +1,12 @@
-# AI Agent Chat Application
+# Alvira — AI Agent Chat Application
 
-**Author:** Lucky Verma  
+**Author / Team Lead:** Lucky Verma  
 **Stack:** MERN (MongoDB, Express.js, React.js, Node.js) + Tailwind CSS + Socket.io + Google Gemini API
 
 ## Features
 - **User Authentication & Security**: Signup, Login, JWT authentication, bcryptjs password hashing, role-based project deletion, email verification/password reset via Nodemailer, and API rate limiting.
 - **Project & Collaborator Management**: Create projects, invite registered collaborators, view collaborator lists, and manage project files.
-- **Real-Time Chat & `@ai` Assistant**: Live WebSocket messaging via Socket.io and `@ai` coding assistant powered by Google Gemini API (`gemini-3-flash-preview` with automatic model & offline fallback).
+- **Real-Time Chat & Alvira AI Agent (`@alvira` / `@ai`)**: Live WebSocket messaging via Socket.io and **Alvira**, an AI coding assistant powered by Google Gemini API (`gemini-3-flash-preview` with automatic model & offline fallback).
 - **In-App Code Editor & Execution**: Edit files with live persistence and click **Run** to execute JavaScript/Python snippets or launch Express servers with an integrated route preview (`/` & `/api/data`, JSON pretty-print).
 - **User Profile Management**: Update profile details, change password, and inspect AI interaction & execution history.
 

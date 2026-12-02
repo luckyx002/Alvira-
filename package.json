@@ -1,7 +1,7 @@
 {
-  "name": "ai-agent-chat-application",
+  "name": "alvira",
   "version": "1.0.0",
-  "description": "AI Agent Chat Application - Real-time collaborative coding and AI assistant platform powered by MERN, Socket.io, and Google Gemini API",
+  "description": "Alvira - Real-time collaborative coding and AI agent chat platform powered by MERN, Socket.io, and Google Gemini API",
   "author": "Lucky Verma",
   "license": "MIT",
   "scripts": {

@@ -28,8 +28,8 @@ async function sendVerificationEmail(email, userId) {
   await transporter.sendMail({
     from: process.env.SMTP_USER,
     to: email,
-    subject: "Verify your email - AI Agent Chat Application",
-    html: `<p>Welcome to AI Agent Chat Application (by Lucky Verma)!</p>
+    subject: "Verify your email - Alvira AI Agent",
+    html: `<p>Welcome to Alvira (AI Agent Chat Application by Lucky Verma)!</p>
            <p>Please verify your email by clicking <a href="${verifyLink}">here</a>.</p>`,
   });
   return { mocked: false, verifyLink };
@@ -48,7 +48,7 @@ async function sendPasswordResetEmail(email, resetToken) {
   await transporter.sendMail({
     from: process.env.SMTP_USER,
     to: email,
-    subject: "Password Reset - AI Agent Chat Application",
+    subject: "Password Reset - Alvira AI Agent",
     html: `<p>Click <a href="${resetLink}">here</a> to reset your password. This link expires in 1 hour.</p>`,
   });
   return { mocked: false, resetLink };

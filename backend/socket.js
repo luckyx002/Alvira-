@@ -75,8 +75,8 @@ function initSocket(httpServer) {
           timestamp: savedUserMsg.timestamp,
         });
 
-        // Handle @ai mentions in real time
-        if (/@ai\b/i.test(messageText)) {
+        // Handle @alvira and @ai mentions in real time
+        if (/@(alvira|ai)\b/i.test(messageText)) {
           const project = await Project.findById(socket.projectId);
           const aiResult = await generateAIResponse(messageText, project?.fileTree || null);
 
@@ -97,7 +97,7 @@ function initSocket(httpServer) {
           const savedAIMsg = await Message.create({
             projectId: socket.projectId,
             senderId: null,
-            senderEmail: "AI",
+            senderEmail: "Alvira",
             isAI: true,
             message: aiResult.text,
             fileTree: aiResult.fileTree,
@@ -106,7 +106,7 @@ function initSocket(httpServer) {
           io.to(socket.roomId).emit("project-message", {
             _id: savedAIMsg._id,
             senderId: null,
-            senderEmail: "AI",
+            senderEmail: "Alvira",
             isAI: true,
             message: aiResult.text,
             fileTree: aiResult.fileTree,

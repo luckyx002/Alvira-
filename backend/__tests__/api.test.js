@@ -16,7 +16,7 @@ afterAll(async () => {
   await disconnectDB();
 });
 
-describe("AI Agent Chat Application - Backend Test Suite (Lucky Verma)", () => {
+describe("Alvira (AI Agent Chat Application) - Backend Test Suite (Lucky Verma)", () => {
   test("TC-01: User should be able to register", async () => {
     const response = await request(app).post("/api/auth/signup").send({
       username: "LuckyVerma",
@@ -94,7 +94,7 @@ describe("AI Agent Chat Application - Backend Test Suite (Lucky Verma)", () => {
     const newFileRes = await request(app)
       .post("/api/chat/ai")
       .set("Authorization", `Bearer ${authToken}`)
-      .send({ message: "@ai new file create", projectId });
+      .send({ message: "@alvira new file create", projectId });
 
     expect(newFileRes.statusCode).toBe(200);
     expect(newFileRes.body.response.fileTree["newFile.js"]).toBeDefined();

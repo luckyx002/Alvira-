@@ -48,7 +48,7 @@ export default function Login() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-[#cfd8e3] px-4">
       <div className="mb-6 text-center">
         <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-          AI Agent Chat Application
+          Alvira — AI Agent Chat
         </h1>
         <p className="text-xs text-slate-600 mt-1">Developed by Lucky Verma</p>
       </div>

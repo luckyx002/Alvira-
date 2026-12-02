@@ -18,7 +18,7 @@ const messageSchema = new mongoose.Schema({
   },
   senderEmail: {
     type: String,
-    default: "AI",
+    default: "Alvira",
   },
   isAI: {
     type: Boolean,

@@ -1,6 +1,6 @@
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 
-const SYSTEM_INSTRUCTION = `You are an expert AI coding assistant inside the AI Agent Chat Application (built by Lucky Verma).
+const SYSTEM_INSTRUCTION = `You are Alvira, an expert AI coding assistant inside the Alvira AI Agent Chat Application (built by Lucky Verma).
 Help users write, debug, explain, and optimize code.
 Respond with valid JSON ONLY using this structure:
 {
@@ -208,7 +208,7 @@ app.listen(port, () => {
 
   if (lower.includes("hello") || lower.includes("hi") || lower.includes("how are you")) {
     return {
-      text: "Hello! I am your AI coding agent. You can ask me to create files (e.g. `@ai create utils.js` or `@ai new file create`), add Express routes (`@ai add route /hello`), or debug errors.",
+      text: "Hello! I am Alvira, your AI coding agent. You can ask me to create files (e.g. `@alvira create utils.js` or `@alvira new file create`), add Express routes (`@alvira add route /hello`), or debug errors.",
       fileTree: null,
     };
   }
@@ -222,7 +222,7 @@ app.listen(port, () => {
   }
 
   return {
-    text: `AI Assistant received: "${prompt}".\n\nTry commands like:\n- \`@ai create an express server in app.js and package.json file\`\n- \`@ai create calculator.js\` or \`@ai new file create\`\n- \`@ai add route /users\`\n\n*(Configure \`GEMINI_API_KEY\` in \`backend/.env\` for live Google Gemini API completions.)*`,
+    text: `Alvira received: "${prompt}".\n\nTry commands like:\n- \`@alvira create an express server in app.js and package.json file\`\n- \`@alvira create calculator.js\` or \`@alvira new file create\`\n- \`@alvira add route /users\`\n\n*(Configure \`GEMINI_API_KEY\` in \`backend/.env\` for live Google Gemini API completions.)*`,
     fileTree: null,
   };
 }
@@ -232,7 +232,7 @@ app.listen(port, () => {
  * or falls back to a smart local assistant for offline/testing environments.
  */
 async function generateAIResponse(prompt, currentFileTree = null) {
-  const cleanPrompt = String(prompt || "").replace(/@ai/gi, "").trim() || String(prompt || "").trim();
+  const cleanPrompt = String(prompt || "").replace(/@(alvira|ai)\b/gi, "").trim() || String(prompt || "").trim();
   const apiKey = process.env.GEMINI_API_KEY;
 
   if (!apiKey) {

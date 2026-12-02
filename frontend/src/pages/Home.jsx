@@ -65,8 +65,8 @@ export default function Home() {
         <div className="flex items-center gap-2.5">
           <Bot className="w-6 h-6 text-emerald-400" />
           <div>
-            <h1 className="font-bold text-base leading-tight">AI Agent Chat Application</h1>
-            <p className="text-[11px] text-slate-400">By Lucky Verma • MERN + Gemini AI</p>
+            <h1 className="font-bold text-base leading-tight">Alvira</h1>
+            <p className="text-[11px] text-slate-400">AI Agent Chat Application • By Lucky Verma</p>
           </div>
         </div>
 

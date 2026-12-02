@@ -91,24 +91,33 @@ exports.proxyToProjectServer = async (req, res) => {
   const subPath = req.params[0] ? `/${req.params[0]}` : "/";
   const queryIndex = req.originalUrl.indexOf("?");
   const queryString = queryIndex !== -1 ? req.originalUrl.slice(queryIndex) : "";
-  const targetUrl = `http://127.0.0.1:${server.port}${subPath}${queryString}`;
 
-  try {
-    const upstream = await axios({
-      method: req.method,
-      url: targetUrl,
-      data: ["GET", "HEAD"].includes(req.method) ? undefined : req.body,
-      validateStatus: () => true,
-      timeout: 5000,
-    });
+  const tryUrls = [
+    `http://127.0.0.1:${server.port}${subPath}${queryString}`,
+    `http://[::1]:${server.port}${subPath}${queryString}`,
+  ];
 
-    return res.status(upstream.status).send(upstream.data);
-  } catch (error) {
-    return res.status(502).json({
-      message: "Failed to reach running project server",
-      error: error.message,
-    });
+  let lastError = null;
+  for (const targetUrl of tryUrls) {
+    try {
+      const upstream = await axios({
+        method: req.method,
+        url: targetUrl,
+        data: ["GET", "HEAD"].includes(req.method) ? undefined : req.body,
+        validateStatus: () => true,
+        timeout: 5000,
+      });
+
+      return res.status(upstream.status).send(upstream.data);
+    } catch (error) {
+      lastError = error;
+    }
   }
+
+  return res.status(502).json({
+    message: "Failed to reach running project server",
+    error: lastError?.message || "Connection error",
+  });
 };
 
 exports.getExecutionHistory = async (req, res) => {
